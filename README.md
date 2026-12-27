@@ -145,8 +145,11 @@ DEEPSEEK_API_KEY=your_key_here
 以下入口可能产生 API 费用。当前模型配置为 deepseek-flash。按需选择一条命令，使用模块方式运行子目录脚本。
 
 ```powershell
-# 单题交互
+# 单题交互，输入自然语言问题后按回车
 python main.py
+# 用两条预设 SQL 演示语义检查与修复，同样会调用模型
+python semantic_pipeline.py
+
 # 开发集 v2 基线
 python -m experiments.run_dev
 # 分别读取开发集历史基线 01 和 02，在终端显示对照结果
@@ -158,6 +161,8 @@ python -m experiments.run_test_a
 python -m experiments.run_test_abc
 python -m experiments.run_fault_test
 ```
+
+例如，运行 `python main.py` 后输入“查询 S001 传感器的平均温度”。程序先执行生成的 SQL，遇到 SQLite 错误时最多修复一次。执行成功后，模型将 SQL 回译成自然语言，与原问题核对。若语义不一致，程序最多修复一次并重新查询。终端显示初始 SQL、两类修复次数、最终 SQL、模型自报置信度和查询结果。即使初始 SQL 正确，回译和语义检查也会调用模型。
 
 对照脚本固定读取 results/ 中的历史基线，方便控制初始 SQL。新基线在整批结束时写入 runs/ 下打印的独立目录，中断时可能没有完整记录。模型输出可能随服务版本变化。
 

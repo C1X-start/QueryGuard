@@ -1,26 +1,25 @@
 import sqlite3
 from llm_client import generate_sql
-from sql_executor import execute_sql
+from repair_pipeline import execute_with_repair
+from semantic_pipeline import execute_with_semantics
 
 
 def main():
-    # 1. 使用 input() 获取用户问题
     question = input("请输入你的问题:")
-    # 2. 调用 generate_sql() 获取返回字典
-    llm_result = generate_sql(question)
-    # 3. 从字典中提取 sql 和 confidence
-    sql = llm_result["sql"]
-    confidence = llm_result["confidence"]
-    # 打印 SQL、置信度
-    print(sql, confidence, sep="\n")
+    generated = generate_sql(question)
+    print("初始 SQL:", generated["sql"])
     try:
-        # 4. 调用 execute_sql() 获取数据库查询结果
-        query_result = execute_sql(sql)
-        # 5. 打印查询结果
-        print(query_result)
+        executed = execute_with_repair(question, generated["sql"], generated["confidence"])
+        result = execute_with_semantics(question, executed)
     except sqlite3.Error as error:
-        print("SQL执行失败")
-        print(error)
+        print("SQL 执行失败:", error)
+        return
+
+    print("执行修复次数:", result["repair_count"])
+    print("语义修复次数:", result["semantic_repair_count"])
+    print("最终 SQL:", result["final_sql"])
+    print("模型自报置信度:", result["confidence"])
+    print("查询结果:", result["query_result"])
 
 
 if __name__ == "__main__":

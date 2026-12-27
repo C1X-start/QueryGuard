@@ -48,9 +48,11 @@ if __name__ == "__main__":
     """
 
     print("测试1：正确SQL")
-    print(execute_with_semantics(question, correct_sql, 0.95))
+    executed = execute_with_repair(question, correct_sql, 0.95)
+    print(execute_with_semantics(question, executed))
 
     print("-" * 50)
 
     print("测试2：语义错误SQL")
-    print(execute_with_semantics(question, wrong_sql, 0.95))
+    executed = execute_with_repair(question, wrong_sql, 0.95)
+    print(execute_with_semantics(question, executed))
