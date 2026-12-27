@@ -1,0 +1,367 @@
+[
+    {
+        "question": "数据库中共有多少条采集记录？",
+        "gold_sql": "SELECT COUNT(*) FROM sensor_readings;",
+        "generated_sql": "SELECT COUNT(*) AS record_count FROM sensor_readings",
+        "confidence": 0.99,
+        "gold_result": [
+            [
+                24
+            ]
+        ],
+        "query_result": [
+            [
+                24
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "查询S001的全部温度记录",
+        "gold_sql": "SELECT temperature FROM sensor_readings WHERE sensor_id = 'S001';",
+        "generated_sql": "SELECT temperature FROM sensor_readings WHERE sensor_id = 'S001'",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                23.8
+            ],
+            [
+                23.5
+            ],
+            [
+                24.6
+            ],
+            [
+                26.1
+            ],
+            [
+                25.4
+            ],
+            [
+                24.2
+            ],
+            [
+                23.9
+            ],
+            [
+                23.6
+            ],
+            [
+                25.4
+            ],
+            [
+                72.5
+            ],
+            [
+                25.7
+            ],
+            [
+                24.4
+            ]
+        ],
+        "query_result": [
+            [
+                23.8
+            ],
+            [
+                23.5
+            ],
+            [
+                24.6
+            ],
+            [
+                26.1
+            ],
+            [
+                25.4
+            ],
+            [
+                24.2
+            ],
+            [
+                23.9
+            ],
+            [
+                23.6
+            ],
+            [
+                25.4
+            ],
+            [
+                72.5
+            ],
+            [
+                25.7
+            ],
+            [
+                24.4
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "所有记录的平均湿度是多少？",
+        "gold_sql": "SELECT AVG(humidity) as avg_humidity FROM sensor_readings;",
+        "generated_sql": "SELECT AVG(humidity) AS avg_humidity FROM sensor_readings",
+        "confidence": 0.99,
+        "gold_result": [
+            [
+                60.50416666666666
+            ]
+        ],
+        "query_result": [
+            [
+                60.50416666666666
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "每台传感器分别采集了多少条记录？，先返回记录数量，再返回传感器编号",
+        "gold_sql": "SELECT sensor_id,COUNT(*) FROM sensor_readings GROUP BY sensor_id;",
+        "generated_sql": "SELECT COUNT(*) AS record_count, sensor_id FROM sensor_readings GROUP BY sensor_id",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                "S001",
+                12
+            ],
+            [
+                "S002",
+                12
+            ]
+        ],
+        "query_result": [
+            [
+                12,
+                "S001"
+            ],
+            [
+                12,
+                "S002"
+            ]
+        ],
+        "execution_success": true,
+        "correct": false,
+        "error": null
+    },
+    {
+        "question": "哪台传感器的平均温度最高？只返回传感器编号",
+        "gold_sql": "SELECT  sensor_id FROM sensor_readings GROUP BY sensor_id ORDER BY AVG(temperature) DESC LIMIT 1;",
+        "generated_sql": "SELECT sensor_id FROM sensor_readings GROUP BY sensor_id ORDER BY AVG(temperature) DESC LIMIT 1",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                "S001"
+            ]
+        ],
+        "query_result": [
+            [
+                "S001"
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "查询温度最高的三条记录，返回完整记录的所有字段，按原表字段顺序输出，温度降序",
+        "gold_sql": "SELECT  * FROM sensor_readings ORDER BY temperature DESC LIMIT 3;",
+        "generated_sql": "SELECT sensor_id, timestamp, temperature, humidity, battery_voltage, temperature_outlier, humidity_outlier, battery_voltage_outlier FROM sensor_readings ORDER BY temperature DESC LIMIT 3",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                "2026-12-02 12:00:00",
+                "S001",
+                72.5,
+                52.2,
+                3.82,
+                1,
+                0,
+                0
+            ],
+            [
+                "2026-12-02 12:00:00",
+                "S002",
+                30.2,
+                74.0,
+                3.86,
+                1,
+                0,
+                0
+            ],
+            [
+                "2026-12-02 16:00:00",
+                "S002",
+                29.1,
+                72.2,
+                3.85,
+                0,
+                0,
+                0
+            ]
+        ],
+        "query_result": [
+            [
+                "S001",
+                "2026-12-02 12:00:00",
+                72.5,
+                52.2,
+                3.82,
+                1,
+                0,
+                0
+            ],
+            [
+                "S002",
+                "2026-12-02 12:00:00",
+                30.2,
+                74.0,
+                3.86,
+                1,
+                0,
+                0
+            ],
+            [
+                "S002",
+                "2026-12-02 16:00:00",
+                29.1,
+                72.2,
+                3.85,
+                0,
+                0,
+                0
+            ]
+        ],
+        "execution_success": true,
+        "correct": false,
+        "error": null
+    },
+    {
+        "question": "哪些传感器的平均湿度超过60？",
+        "gold_sql": "SELECT  sensor_id  FROM sensor_readings GROUP BY sensor_id HAVING AVG(humidity) > 60;",
+        "generated_sql": "SELECT sensor_id, AVG(humidity) AS avg_humidity FROM sensor_readings GROUP BY sensor_id HAVING AVG(humidity) > 60",
+        "confidence": 0.98,
+        "gold_result": [
+            [
+                "S002"
+            ]
+        ],
+        "query_result": [
+            [
+                "S002",
+                67.10000000000001
+            ]
+        ],
+        "execution_success": true,
+        "correct": false,
+        "error": null
+    },
+    {
+        "question": "查询所有温度异常的记录",
+        "gold_sql": "SELECT  * FROM sensor_readings WHERE temperature_outlier = 1;",
+        "generated_sql": "SELECT * FROM sensor_readings WHERE temperature_outlier = 1",
+        "confidence": 0.99,
+        "gold_result": [
+            [
+                "2026-12-02 12:00:00",
+                "S002",
+                30.2,
+                74.0,
+                3.86,
+                1,
+                0,
+                0
+            ],
+            [
+                "2026-12-02 12:00:00",
+                "S001",
+                72.5,
+                52.2,
+                3.82,
+                1,
+                0,
+                0
+            ]
+        ],
+        "query_result": [
+            [
+                "2026-12-02 12:00:00",
+                "S002",
+                30.2,
+                74.0,
+                3.86,
+                1,
+                0,
+                0
+            ],
+            [
+                "2026-12-02 12:00:00",
+                "S001",
+                72.5,
+                52.2,
+                3.82,
+                1,
+                0,
+                0
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "实验室传感器的平均温度是多少？",
+        "gold_sql": "SELECT  AVG(sensor_readings.temperature) FROM sensor_readings JOIN devices ON sensor_readings.sensor_id = devices.sensor_id WHERE devices.location = 'lab';",
+        "generated_sql": "SELECT AVG(sr.temperature) AS avg_temperature FROM sensor_readings sr JOIN devices d ON sr.sensor_id = d.sensor_id WHERE d.location = 'lab'",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                28.59166666666667
+            ]
+        ],
+        "query_result": [
+            [
+                28.59166666666667
+            ]
+        ],
+        "execution_success": true,
+        "correct": true,
+        "error": null
+    },
+    {
+        "question": "分别统计不同安装位置的湿度异常记录数量，包含异常数量为0的位置，先返回异常数量，再返回安装位置",
+        "gold_sql": "SELECT  SUM(humidity_outlier),devices.location FROM sensor_readings JOIN devices ON sensor_readings.sensor_id = devices.sensor_id GROUP BY devices.location;",
+        "generated_sql": "SELECT d.location, SUM(CASE WHEN sr.humidity_outlier = 1 THEN 1 ELSE 0 END) AS abnormal_count FROM devices d LEFT JOIN sensor_readings sr ON d.sensor_id = sr.sensor_id GROUP BY d.location ORDER BY abnormal_count DESC, d.location ASC",
+        "confidence": 0.95,
+        "gold_result": [
+            [
+                0,
+                "greenhouse"
+            ],
+            [
+                1,
+                "lab"
+            ]
+        ],
+        "query_result": [
+            [
+                "lab",
+                1
+            ],
+            [
+                "greenhouse",
+                0
+            ]
+        ],
+        "execution_success": true,
+        "correct": false,
+        "error": null
+    }
+]

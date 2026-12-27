@@ -1,0 +1,52 @@
+[
+    {
+        "id": "Q01",
+        "question": "数据库中共有多少条采集记录？",
+        "gold_sql": "SELECT COUNT(*) FROM sensor_readings;"
+    },
+    {
+        "id": "Q02",
+        "question": "查询S001的全部温度记录",
+        "gold_sql": "SELECT temperature FROM sensor_readings WHERE sensor_id = 'S001';"
+    },
+    {
+        "id": "Q03",
+        "question": "所有记录的平均湿度是多少？",
+        "gold_sql": "SELECT AVG(humidity) as avg_humidity FROM sensor_readings;"
+    },
+    {
+        "id": "Q04",
+        "question": "每台传感器分别采集了多少条记录？",
+        "gold_sql": "SELECT sensor_id,COUNT(*) FROM sensor_readings GROUP BY sensor_id;"
+    },
+    {
+        "id": "Q05",
+        "question": "哪台传感器的平均温度最高？",
+        "gold_sql": "SELECT  sensor_id FROM sensor_readings GROUP BY sensor_id ORDER BY AVG(temperature) DESC LIMIT 1;"
+    },
+    {
+        "id": "Q06",
+        "question": "查询温度最高的三条记录",
+        "gold_sql": "SELECT  * FROM sensor_readings ORDER BY temperature DESC LIMIT 3;"
+    },
+    {
+        "id": "Q07",
+        "question": "哪些传感器的平均湿度超过60？",
+        "gold_sql": "SELECT  sensor_id  FROM sensor_readings GROUP BY sensor_id HAVING AVG(humidity) > 60;"
+    },
+    {
+        "id": "Q08",
+        "question": "查询所有温度异常的记录",
+        "gold_sql": "SELECT  * FROM sensor_readings WHERE temperature_outlier = 1;"
+    },
+    {
+        "id": "Q09",
+        "question": "实验室传感器的平均温度是多少？",
+        "gold_sql": "SELECT  AVG(sensor_readings.temperature) FROM sensor_readings JOIN devices ON sensor_readings.sensor_id = devices.sensor_id WHERE devices.location = 'lab';"
+    },
+    {
+        "id": "Q10",
+        "question": "分别统计不同安装位置的湿度异常记录数量",
+        "gold_sql": "SELECT  SUM(humidity_outlier),devices.location FROM sensor_readings JOIN devices ON sensor_readings.sensor_id = devices.sensor_id GROUP BY devices.location;"
+    }
+]

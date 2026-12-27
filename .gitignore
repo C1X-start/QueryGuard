@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.env.*
+.vscode/
+.idea/
+*.py[cod]
+*.tmp
+*.log
+tempCodeRunnerFile*
+runs/
+.pytest_cache/
+*-journal
+*-wal
+*-shm

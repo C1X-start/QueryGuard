@@ -1,0 +1,242 @@
+[
+    {
+        "id": "T01",
+        "question": "查询温度超过25度的记录，只返回温度",
+        "gold_sql": "SELECT temperature FROM sensor_readings WHERE temperature>25;",
+        "ordered": false
+    },
+    {
+        "id": "T02",
+        "question": "查询湿度低于55的记录，依次返回传感器编号和湿度",
+        "gold_sql": "SELECT sensor_id,humidity  FROM sensor_readings WHERE humidity<55;",
+        "ordered": false
+    },
+    {
+        "id": "T03",
+        "question": "查询S002温度超过27度的记录，只返回温度",
+        "gold_sql": "SELECT temperature FROM sensor_readings WHERE sensor_id = 'S002' AND temperature>27 ;",
+        "ordered": false
+    },
+    {
+        "id": "T04",
+        "question": "查询温度超过25度且湿度超过60的记录，依次返回温度和湿度",
+        "gold_sql": "SELECT temperature, humidity FROM sensor_readings WHERE temperature > 25 AND humidity > 60;",
+        "ordered": false
+    },
+    {
+        "id": "T05",
+        "question": "查询温度异常或湿度异常的记录，依次返回传感器编号和采集时间",
+        "gold_sql": "SELECT sensor_id,timestamp FROM sensor_readings WHERE temperature_outlier = 1 OR  humidity_outlier = 1;",
+        "ordered": false
+    },
+    {
+        "id": "T06",
+        "question": "查询电池电压异常的记录，只返回电池电压",
+        "gold_sql": "SELECT battery_voltage FROM sensor_readings WHERE battery_voltage_outlier = 1;",
+        "ordered": false
+    },
+    {
+        "id": "T07",
+        "question": "查询2026年12月2日12点整的采集记录，依次返回传感器编号和温度",
+        "gold_sql": "SELECT sensor_id, temperature FROM sensor_readings WHERE timestamp = '2026-12-02 12:00:00';",
+        "ordered": false
+    },
+    {
+        "id": "T08",
+        "question": "查询温度正常且湿度正常的记录，依次返回温度和湿度",
+        "gold_sql": "SELECT temperature, humidity FROM sensor_readings WHERE temperature_outlier = 0 AND humidity_outlier = 0;",
+        "ordered": false
+    },
+    {
+        "id": "T09",
+        "question": "S002传感器的最高温度是多少？只返回最高温度",
+        "gold_sql": "SELECT MAX(temperature) FROM sensor_readings WHERE sensor_id = 'S002';",
+        "ordered": false
+    },
+    {
+        "id": "T10",
+        "question": "S001传感器的最低湿度是多少？只返回最低湿度",
+        "gold_sql": "SELECT MIN(humidity) FROM sensor_readings WHERE sensor_id = 'S001';",
+        "ordered": false
+    },
+    {
+        "id": "T11",
+        "question": "所有记录的平均电池电压是多少？只返回平均值",
+        "gold_sql": "SELECT AVG(battery_voltage) FROM sensor_readings;",
+        "ordered": false
+    },
+    {
+        "id": "T12",
+        "question": "统计采集记录表中出现过的不同传感器编号数量，只返回数量。",
+        "gold_sql": "SELECT  COUNT(DISTINCT sensor_id) FROM sensor_readings ",
+        "ordered": false
+    },
+    {
+        "id": "T13",
+        "question": "温度超过25度的记录有多少条？只返回数量",
+        "gold_sql": "SELECT COUNT(*) FROM sensor_readings WHERE temperature > 25;",
+        "ordered": false
+    },
+    {
+        "id": "T14",
+        "question": "排除温度异常记录后，所有剩余记录的平均温度是多少？只返回平均值",
+        "gold_sql": "SELECT AVG(temperature) FROM sensor_readings WHERE temperature_outlier = 0 ;",
+        "ordered": false
+    },
+    {
+        "id": "T15",
+        "question": "所有记录的最高温度与最低温度相差多少？只返回差值",
+        "gold_sql": "SELECT MAX(temperature) - MIN(temperature) FROM sensor_readings;",
+        "ordered": false
+    },
+    {
+        "id": "T16",
+        "question": "S002传感器共有多少条湿度异常记录？只返回数量",
+        "gold_sql": "SELECT COUNT(*) FROM sensor_readings WHERE sensor_id = 'S002' AND humidity_outlier = 1;",
+        "ordered": false
+    },
+    {
+        "id": "T17",
+        "question": "统计每台传感器的最高温度，依次返回传感器编号和最高温度",
+        "gold_sql": "SELECT sensor_id, MAX(temperature) FROM sensor_readings GROUP BY sensor_id;",
+        "ordered": false
+    },
+    {
+        "id": "T18",
+        "question": "统计每台传感器的最低湿度，依次返回传感器编号和最低湿度",
+        "gold_sql": "SELECT sensor_id, MIN(humidity) FROM sensor_readings GROUP BY sensor_id;",
+        "ordered": false
+    },
+    {
+        "id": "T19",
+        "question": "统计每台传感器的平均电池电压，依次返回传感器编号和平均电压",
+        "gold_sql": "SELECT sensor_id, AVG(battery_voltage) FROM sensor_readings GROUP BY sensor_id;",
+        "ordered": false
+    },
+    {
+        "id": "T20",
+        "question": "统计每台传感器的温度异常记录数量，包含数量为0的传感器，依次返回传感器编号和异常数量",
+        "gold_sql": "SELECT sensor_id , SUM(temperature_outlier) FROM sensor_readings GROUP BY sensor_id ;",
+        "ordered": false
+    },
+    {
+        "id": "T21",
+        "question": "找出最高温度超过40度的传感器，只返回传感器编号",
+        "gold_sql": "SELECT sensor_id FROM sensor_readings GROUP BY sensor_id HAVING MAX(temperature)>40;",
+        "ordered": false
+    },
+    {
+        "id": "T22",
+        "question": "找出平均温度超过27度的传感器，只返回传感器编号",
+        "gold_sql": "SELECT sensor_id FROM sensor_readings GROUP BY sensor_id HAVING AVG(temperature) > 27;",
+        "ordered": false
+    },
+    {
+        "id": "T23",
+        "question": "统计每台传感器的温度极差，依次返回传感器编号和极差",
+        "gold_sql": "SELECT sensor_id, MAX(temperature) - MIN(temperature) FROM sensor_readings GROUP BY sensor_id;",
+        "ordered": false
+    },
+    {
+        "id": "T24",
+        "question": "统计每个采集时间的记录数量，依次返回采集时间和数量",
+        "gold_sql": "SELECT timestamp, COUNT(*) FROM sensor_readings GROUP BY timestamp;",
+        "ordered": false
+    },
+    {
+        "id": "T25",
+        "question": "查询最低的5个温度值，保留重复值，只返回温度，按温度升序排列",
+        "gold_sql": "SELECT temperature FROM sensor_readings ORDER BY temperature ASC LIMIT 5;",
+        "ordered": true
+    },
+    {
+        "id": "T26",
+        "question": "查询最高的3个湿度值，保留重复值，只返回湿度，按湿度降序排列",
+        "gold_sql": "SELECT humidity FROM sensor_readings ORDER BY humidity DESC LIMIT 3;",
+        "ordered": true
+    },
+    {
+        "id": "T27",
+        "question": "查询S001最近的3条采集记录，依次返回采集时间和温度，按采集时间降序排列",
+        "gold_sql": "SELECT timestamp, temperature FROM sensor_readings WHERE sensor_id = 'S001' ORDER BY timestamp DESC LIMIT 3;",
+        "ordered": true
+    },
+    {
+        "id": "T28",
+        "question": "查询最低的5个电池电压值，保留重复值，只返回电压，按电压升序排列",
+        "gold_sql": "SELECT battery_voltage FROM sensor_readings ORDER BY battery_voltage ASC LIMIT 5;",
+        "ordered": true
+    },
+    {
+        "id": "T29",
+        "question": "统计每台传感器的平均湿度，依次返回传感器编号和平均湿度，按平均湿度降序排列，相同时按编号升序",
+        "gold_sql": "SELECT sensor_id, AVG(humidity) FROM sensor_readings GROUP BY sensor_id ORDER BY AVG(humidity) DESC,sensor_id ASC ;",
+        "ordered": true
+    },
+    {
+        "id": "T30",
+        "question": "查询S002最早的3条采集记录，依次返回采集时间和温度，按采集时间升序排列",
+        "gold_sql": "SELECT timestamp, temperature FROM sensor_readings WHERE sensor_id = 'S002' ORDER BY timestamp ASC LIMIT 3;",
+        "ordered": true
+    },
+    {
+        "id": "T31",
+        "question": "查询实验室的最高温度，只返回最高温度",
+        "gold_sql": "SELECT MAX(r.temperature) FROM sensor_readings r JOIN devices d ON r.sensor_id = d.sensor_id WHERE d.location = 'lab';",
+        "ordered": false
+    },
+    {
+        "id": "T32",
+        "question": "查询温室的平均湿度，只返回平均湿度",
+        "gold_sql": "SELECT AVG(r.humidity) FROM sensor_readings r JOIN devices d ON r.sensor_id = d.sensor_id WHERE d.location = 'greenhouse';",
+        "ordered": false
+    },
+    {
+        "id": "T33",
+        "question": "统计每个安装位置的采集记录总数，依次返回安装位置和记录数量",
+        "gold_sql": "SELECT d.location, COUNT(r.sensor_id) FROM devices d LEFT JOIN sensor_readings r ON d.sensor_id = r.sensor_id GROUP BY d.location;",
+        "ordered": false
+    },
+    {
+        "id": "T34",
+        "question": "统计每个安装位置的最低电池电压，依次返回安装位置和最低电压",
+        "gold_sql": "SELECT d.location, MIN(r.battery_voltage) FROM sensor_readings r JOIN devices d ON r.sensor_id = d.sensor_id GROUP BY d.location;",
+        "ordered": false
+    },
+    {
+        "id": "T35",
+        "question": "查询实验室温度超过25度的记录，依次返回传感器编号和温度",
+        "gold_sql": "SELECT sensor_readings.sensor_id, sensor_readings.temperature FROM sensor_readings JOIN devices  ON sensor_readings.sensor_id = devices.sensor_id    WHERE devices.location = 'lab' AND sensor_readings.temperature  > 25 ;",
+        "ordered": false
+    },
+    {
+        "id": "T36",
+        "question": "统计每个安装位置的温度异常记录数量，包含数量为0的位置，依次返回安装位置和异常数量",
+        "gold_sql": "SELECT devices.location ,SUM(sensor_readings.temperature_outlier)  FROM sensor_readings  JOIN devices  ON sensor_readings.sensor_id = devices.sensor_id    GROUP BY  devices.location;",
+        "ordered": false
+    },
+    {
+        "id": "T37",
+        "question": "排除温度异常记录后，统计每个安装位置的平均温度，依次返回安装位置和平均温度",
+        "gold_sql": "SELECT devices.location ,AVG(sensor_readings.temperature)  FROM sensor_readings  JOIN devices  ON sensor_readings.sensor_id = devices.sensor_id    WHERE sensor_readings.temperature_outlier = 0 GROUP BY  devices.location;",
+        "ordered": false
+    },
+    {
+        "id": "T38",
+        "question": "找出平均湿度超过60的安装位置，只返回安装位置",
+        "gold_sql": "SELECT d.location FROM sensor_readings r JOIN devices d ON r.sensor_id = d.sensor_id GROUP BY d.location HAVING AVG(r.humidity) > 60;",
+        "ordered": false
+    },
+    {
+        "id": "T39",
+        "question": "统计每个安装位置的平均电池电压，依次返回安装位置和平均电压，按平均电压升序排列，相同时按安装位置升序",
+        "gold_sql": "SELECT devices.location ,AVG(sensor_readings.battery_voltage)  FROM sensor_readings  JOIN devices  ON sensor_readings.sensor_id = devices.sensor_id    GROUP BY  devices.location ORDER BY AVG(sensor_readings.battery_voltage) ASC ,devices.location ASC ;",
+        "ordered": true
+    },
+    {
+        "id": "T40",
+        "question": "查询温室中湿度超过60且温度正常的记录，依次返回采集时间、传感器编号、温度和湿度",
+        "gold_sql": "SELECT r.timestamp, r.sensor_id, r.temperature, r.humidity FROM sensor_readings r JOIN devices d ON r.sensor_id = d.sensor_id WHERE d.location = 'greenhouse' AND r.humidity > 60 AND r.temperature_outlier = 0;",
+        "ordered": false
+    }
+]
